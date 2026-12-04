@@ -1,4 +1,5 @@
 import {filters,queryLab,exportRows,toCsv,EXPORT_LIMIT} from './analytics.mjs';
+import {queryEngagement} from './engagement.mjs';
 import {dashboard} from './view.mjs';
 const headers={'Cache-Control':'no-store, private','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','X-Robots-Tag':'noindex, nofollow','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"};
 const reply=(body,status=200,extra={})=>new Response(body,{status,headers:{...headers,'Content-Type':'text/plain; charset=utf-8',...extra}});
@@ -19,7 +20,11 @@ export default {async fetch(request,env){
  if(request.method!=='GET')return reply('Method not allowed.',405,{'Allow':'GET'});
  const u=new URL(request.url),f=filters(u);
  try{
- if(u.pathname==='/')return reply(dashboard(await queryLab(env.DB,f),f),200,{'Content-Type':'text/html; charset=utf-8'});
+ if(u.pathname==='/'){
+  // Traffic is independent of feedback-specific filters; preserve Lab access if analytics is unavailable.
+  const [data,engagement]=await Promise.all([queryLab(env.DB,f),queryEngagement(env.DB,f.days).catch(()=>null)]);
+  return reply(dashboard(data,f,engagement),200,{'Content-Type':'text/html; charset=utf-8'});
+ }
  if(u.pathname==='/export.csv'){
   const records=await exportRows(env.DB,f);
   if(records.length>EXPORT_LIMIT)return reply('Too many matching rows. Narrow your filters before exporting.',413);

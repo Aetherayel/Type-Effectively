@@ -1,4 +1,5 @@
 import {projectCard,validSubmission} from './result-submission.mjs?v=feedback-1';
+import {trackEvent} from './engagement-ui.mjs?v=engagement-1';
 import {STAT_KEYS} from './data.mjs?v=semantic-v3-1';
 const ENDPOINT='https://type-effectively-feedback.zcheilcz.workers.dev/submit';
 const SITEKEY='0x4AAAAAAGf8CqpO6-itMz1_';
@@ -64,7 +65,7 @@ export function mountResultFeedback(build,container){
       const response=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,turnstileToken:submittedToken}),credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(20000)});
       const result=await response.json();
       if(!response.ok||!result.accepted)throw new Error(response.status===403?'Verification failed or expired. Retry after verification is ready.':response.status===429?'Daily submission limit reached. Try again tomorrow.':'Submission unavailable. Your card has not been confirmed; try again.');
-      complete=true;status.textContent='Result received. Thanks for helping improve Type Effectively!';
+      complete=true;trackEvent('feedback_confirmed');status.textContent='Result received. Thanks for helping improve Type Effectively!';
       for(const control of form.querySelectorAll('input,select,textarea,button'))control.disabled=true;
       button.textContent='Submitted';removeWidget();verifyStatus.textContent='';retry.hidden=true;observer.disconnect();
     }catch(error){status.textContent=error.message||'Submission failed. Please try again.';}
