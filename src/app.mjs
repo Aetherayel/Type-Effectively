@@ -17,7 +17,7 @@ import { generateRandomBuildInput } from './random-build.mjs';
 import { renderLiveCornerArtwork, renderLiveRoleWatermark } from './card-art.mjs?v=role-emblems-1';
 import { cardVersionFooter, normalizeBuildVersion } from './build-version.mjs';
 import { renderTrainingPanel } from './training-ui.mjs?v=semantic-v3-1';
-import { renderCreatureWorkshop } from './creature-workshop.mjs?v=signature-workshop-4';
+import { renderCreatureWorkshop } from './creature-workshop.mjs?v=prompt-creator-1';
 
 const $ = id => document.getElementById(id);
 const mbtiAxes=[

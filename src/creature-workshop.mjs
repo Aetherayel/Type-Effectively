@@ -66,10 +66,9 @@ export function buildCreaturePrompt(build, preferences = {}) {
 
 export function renderCreatureWorkshop(build, container, { onCopy = () => {} } = {}) {
   container.insertAdjacentHTML('beforeend', `
-    <section class="creature-workshop ev-trainer" id="creature-workshop" aria-labelledby="creature-workshop-title">
-      <div class="ev-head"><div><span class="mini-label">POST-BUILD · CREATURE DESIGN</span>
-        <h4 id="creature-workshop-title">Create your signature Pokémon<span class="terminal-dot">.</span></h4></div></div>
-      <p class="ev-intro">Your personality has a moveset. Now give it a body. Add a few inspirations or leave everything blank and let your build do the talking.</p>
+    <details class="creature-workshop ev-trainer" id="creature-workshop">
+      <summary class="creature-toggle" id="creature-workshop-title"><span class="creature-toggle-copy"><span>Personalized Prompt Creator</span><span class="creature-subtitle">Create a prompt to design and illustrate your signature Pokémon using your build.</span></span><span class="creature-chevron" aria-hidden="true"></span></summary>
+      <p class="ev-intro">Add inspirations or leave them blank and let your build do the talking.</p>
       <details class="creature-guide"><summary>Quick creature design guide</summary>
         <p>Start with your archetype and role: what does this creature do? Pick an animal, object or phenomenon that fits its purpose. Let the typing shape its biology, the stats shape its proportions and the Nature shape its demeanor.</p>
         <p>Choose one memorable feature inspired by an ability or move. Preserve its weaknesses and quirks. A 600 BST creature can look formidable without looking legendary.</p>
@@ -85,7 +84,7 @@ export function renderCreatureWorkshop(build, container, { onCopy = () => {} } =
       <details class="creature-guide creature-preview"><summary>Preview complete prompt</summary><label class="mini-label" for="creature-prompt">GENERATED PROMPT</label><textarea id="creature-prompt" rows="12" readonly></textarea></details>
       <button type="button" id="copy-creature-prompt" class="primary-button" aria-describedby="creature-privacy">Copy creature prompt ↗</button>
       <p class="ev-caveat" id="creature-privacy">Paste into your preferred AI assistant or image generator, or use as an artist's brief. No card attachment needed. The prompt includes derived personality labels, build and field observations, not raw questionnaire scores. Nothing is sent automatically; review before sharing with another service.</p>
-    </section>`);
+    </details>`);
   const panel = container.querySelector('#creature-workshop');
   const fields = { creature: '#creature-inspiration', environment: '#creature-environment', symbolism: '#creature-symbolism', style: '#creature-style', details: '#creature-details' };
   const preview = panel.querySelector('#creature-prompt');

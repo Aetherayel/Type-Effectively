@@ -569,7 +569,15 @@ a{color:inherit}
 
 /* Signature creature workshop: post-build, independent from scoring. */
 .creature-workshop{background:linear-gradient(145deg,#282b39,#19252b 90%);border-color:#52596b}
-.creature-workshop .ev-head .mini-label{color:#c3c9ee}
+.creature-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;cursor:pointer;list-style:none;font:700 20px/1.2 'Space Grotesk',sans-serif;letter-spacing:-.45px}
+.creature-toggle-copy{display:grid;gap:6px;min-width:0}
+.creature-subtitle{font:400 13px/1.5 system-ui,sans-serif;letter-spacing:normal;color:#b7c9c0}
+.creature-toggle::-webkit-details-marker{display:none}
+.creature-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:5px;border-radius:4px}
+.creature-chevron{flex:0 0 9px;height:9px;border-right:2px solid #c3c9ee;border-bottom:2px solid #c3c9ee;transform:rotate(45deg);margin:0 5px 5px 0}
+.creature-workshop[open]>.creature-toggle .creature-chevron{transform:rotate(225deg);margin-bottom:-4px}
+.creature-workshop:not([open]){padding-top:14px;padding-bottom:14px}
+@media(max-width:560px){.creature-toggle{font-size:18px}}
 .creature-fields{display:grid;gap:12px;margin:16px 0}
 .creature-workshop .field textarea,.creature-preview textarea{display:block;width:100%;min-width:0;box-sizing:border-box;background:#10191d;color:#f1f2ea;border:1px solid #354449;border-radius:9px;padding:12px 11px;font:inherit;font-size:13px;line-height:1.5;resize:vertical}
 .creature-workshop textarea::placeholder{color:#6e8180}
