@@ -72,3 +72,10 @@ test('held item informs written personality and strategy but never creature appe
   assert.match(p,/Do not depict it as equipment, clothing, an accessory, a carried object, or part of the creature/);
   assert.match(p,/Depict the creature itself without its held item or item-inspired visual elements/);
 });
+
+test('personalized prompt creator is a native disclosure collapsed by default',()=>{
+  const source=readFileSync(new URL('../src/creature-workshop.mjs',import.meta.url),'utf8');
+  assert.match(source,/<details class="creature-workshop ev-trainer" id="creature-workshop">\s*<summary class="creature-toggle" id="creature-workshop-title">Personalized Prompt Creator/);
+  assert.match(source,/<\/details>\s*`\);/);
+  assert.match(source,/id="copy-creature-prompt"/);
+});
