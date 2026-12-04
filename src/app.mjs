@@ -10,7 +10,8 @@ import { renderStatRadar } from './radar.mjs?v=semantic-v3-1';
 import { renderAffinityComparison } from './stat-affinity-ui.mjs?v=semantic-v3-1';
 import { renderRelatives } from './relatives-ui.mjs?v=v2-600-bst-1';
 import { getDefensiveMatchups } from './matchups.mjs';
-import { mountResultFeedback } from './feedback-ui.mjs?v=turnstile-1';
+import { initEngagement, trackEvent } from './engagement-ui.mjs?v=engagement-1';
+import { mountResultFeedback } from './feedback-ui.mjs?v=engagement-1';
 import { downloadCardPng, downloadTrainedCardPng } from './export-card.mjs?v=semantic-v3-1';
 import { itemSpriteUrl } from './item-sprites.mjs';
 import { generateRandomBuildInput } from './random-build.mjs';
@@ -623,6 +624,7 @@ function renderCard(build) {
     button.textContent='Preparing PNG…';
     try {
       await downloadCardPng(build);
+      trackEvent('card_export');
       showToast('PNG card ready to save or share.');
     } catch(error) {
       showToast(error.message||'Could not download the card.');
@@ -639,6 +641,7 @@ function renderCard(build) {
     try {
       // Snapshot the current allocation at click time; the export never derives it from base stats.
       await downloadTrainedCardPng(build, state.lastTrainingEvs);
+      trackEvent('trained_export');
       showToast('Trained build PNG ready to save or share.');
     } catch(error) {
       showToast(error.message||'Could not download the trained card.');
@@ -655,7 +658,7 @@ function renderCard(build) {
     initialEvs:state.lastTrainingEvs,
     onChange:evs=>{state.lastTrainingEvs=evs;}
   });
-  renderCreatureWorkshop(build,$('result-container'),{onCopy:prompt=>copyText(prompt,'Creature prompt copied. Ready to paste.')});
+  renderCreatureWorkshop(build,$('result-container'),{onCopy:prompt=>copyText(prompt,'Creature prompt copied. Ready to paste.','prompt_copy')});
   // Optional real-Pokémon comparisons load only after the base build is complete.
   void renderRelatives(build,$('result-container'));
 }
@@ -672,14 +675,14 @@ function buildSummary(b) {
     'Unofficial personality Pokémon, not scientific assessment.'
   ].join('\n');
 }
-async function copyText(value,message) {
+async function copyText(value,message,event=null) {
   try {
-    await navigator.clipboard.writeText(value);showToast(message);
+    await navigator.clipboard.writeText(value);showToast(message);if(event)trackEvent(event);
   } catch {
     const field=document.createElement('textarea');field.value=value;field.style.position='fixed';field.style.opacity='0';
     document.body.append(field);field.select();
     const worked=document.execCommand('copy');field.remove();
-    showToast(worked?message:'Copy unavailable. Try a secure HTTPS connection.');
+    showToast(worked?message:'Copy unavailable. Try a secure HTTPS connection.');if(worked&&event)trackEvent(event);
   }
 }
 function copyShareLink() {
@@ -687,7 +690,7 @@ function copyShareLink() {
   const payload={version:1,buildVersion:state.lastBuild?.createdVersion||null,mode:state.lastMode,input:state.lastInput,sample:state.isSample,trainingEvs:state.lastTrainingEvs};
   const hash='#build='+encodeURIComponent(JSON.stringify(payload));
   const url=location.origin+location.pathname+location.search+hash;
-  copyText(url,'Link copied. Anyone with it can view these personality scores.');
+  copyText(url,'Link copied. Anyone with it can view these personality scores.','share_copy');
 }
 function showToast(message) {
   const node=$('toast');node.textContent=message;node.classList.add('visible');
@@ -715,6 +718,7 @@ function runBuild(scroll=true,isSample=false,sharedVersion=undefined) {
     state.lastMode={mbti:state.mbtiMode,ennea:state.enneaMode,testing:state.testMode};
     if(sharedVersion===undefined)state.lastTrainingEvs=null;
     state.lastBuild=build;state.lastInput=input;setError('');renderCard(build);
+    trackEvent(build.restoredFromShare?'shared_build':isSample?'sample_build':'personal_build');
     if(scroll&&window.matchMedia('(max-width: 850px)').matches) $('result-container').scrollIntoView({behavior:'smooth',block:'start'});
     return true;
   }catch(error){
@@ -814,6 +818,7 @@ function randomizeBuild() {
 }
 
 function init() {
+  initEngagement();
   setupFields();
   resetScoreEvidence();
   document.querySelectorAll('[data-test-mode]').forEach(button=>button.addEventListener('click',()=>setTestingPath(button.dataset.testMode)));

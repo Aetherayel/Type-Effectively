@@ -24,3 +24,5 @@ Deploy a separate Cloudflare Worker named `professors-lab`, main module `feedbac
 - Confirm the Lab rejects anonymous requests and that the owner can log in.
 - Verify managed Turnstile succeeds with a real visitor and rejects replay or invalid tokens. Current collector cap: 1,000 verified submissions per UTC day. CORS alone does not prevent scripted requests.
 - Watch submission count, low-fit cards, and comments by rendered version during the launch; distinguish feedback from traffic/conversion metrics.
+
+The Engagement analytics section uses aggregate daily counters, not individual visitor records. The time window applies to UTC calendar dates independently of version, rating and comment filters. Feedback confirmation counts are approximate browser events, separate from verified stored submissions. No change to the private card CSV. Apply the engagement migration before deploying; if counters are unavailable, the feedback dashboard remains accessible.
