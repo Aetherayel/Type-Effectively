@@ -1,0 +1,27 @@
+name: Validate Worker deployment configs
+on:
+  pull_request:
+    paths:
+      - 'feedback/**'
+      - 'src/result-submission.mjs'
+      - '.github/workflows/worker-config.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        directory: [feedback, feedback/lab]
+    defaults:
+      run:
+        working-directory: ${{ matrix.directory }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm run deploy:check
