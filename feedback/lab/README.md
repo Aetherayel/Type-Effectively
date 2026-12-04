@@ -22,5 +22,5 @@ Deploy a separate Cloudflare Worker named `professors-lab`, main module `feedbac
 
 - Verify one real submission end-to-end and remove the test entry in D1.
 - Confirm the Lab rejects anonymous requests and that the owner can log in.
-- Review public collector abuse protection: current cap is 100 submissions per UTC day. Add bot protection (e.g. Turnstile) before raising the cap; CORS alone does not prevent scripted requests.
+- Verify managed Turnstile succeeds with a real visitor and rejects replay or invalid tokens. Current collector cap: 1,000 verified submissions per UTC day. CORS alone does not prevent scripted requests.
 - Watch submission count, low-fit cards, and comments by rendered version during the launch; distinguish feedback from traffic/conversion metrics.

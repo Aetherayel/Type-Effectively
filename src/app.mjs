@@ -10,7 +10,7 @@ import { renderStatRadar } from './radar.mjs?v=semantic-v3-1';
 import { renderAffinityComparison } from './stat-affinity-ui.mjs?v=semantic-v3-1';
 import { renderRelatives } from './relatives-ui.mjs?v=v2-600-bst-1';
 import { getDefensiveMatchups } from './matchups.mjs';
-import { mountResultFeedback } from './feedback-ui.mjs?v=feedback-1';
+import { mountResultFeedback } from './feedback-ui.mjs?v=turnstile-1';
 import { downloadCardPng, downloadTrainedCardPng } from './export-card.mjs?v=semantic-v3-1';
 import { itemSpriteUrl } from './item-sprites.mjs';
 import { generateRandomBuildInput } from './random-build.mjs';
