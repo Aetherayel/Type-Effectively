@@ -1,0 +1,17 @@
+{
+  "name": "type-effectively-feedback",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "cf deploy --no-provision",
+    "deploy:check": "cf deploy --dry-run --no-provision"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "devDependencies": {
+    "cf": "1.0.0-rc.5",
+    "@cloudflare/vite-plugin": "2.0.0-rc.0",
+    "vite": "7.2.2"
+  }
+}

@@ -3,6 +3,9 @@
 The static GitHub Pages calculator sends nothing until a personal-build visitor opens the private feedback panel, consents, and presses Submit. The payload is the exported **Personality Card** fields (not the trained card), optional 1–5 fit rating, optional comment, and a random request ID for idempotency. Cloudflare D1 adds a UTC timestamp. No name, email, raw scores, share URL, IP or user-agent is stored by this application. Hosting infrastructure may process ordinary network metadata. Comments may contain identifying information: visitors are asked not to provide it. Random samples are excluded in the UI.
 
 ## Maintainer access
+
+The separate [Professor’s Lab](lab/README.md) provides a private browser dashboard, filters, individual card inspection and CSV export. The SQL console remains available for direct analysis and deletion.
+
 Cloudflare dashboard → Workers & Pages → D1 → type-effectively-feedback → Console. Query:
 ```sql
 SELECT submitted_at, fit, json_extract(card_json,'$.title') AS archetype,
