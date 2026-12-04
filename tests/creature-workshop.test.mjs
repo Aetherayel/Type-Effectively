@@ -75,7 +75,7 @@ test('held item informs written personality and strategy but never creature appe
 
 test('personalized prompt creator is a native disclosure collapsed by default',()=>{
   const source=readFileSync(new URL('../src/creature-workshop.mjs',import.meta.url),'utf8');
-  assert.match(source,/<details class="creature-workshop ev-trainer" id="creature-workshop">\s*<summary class="creature-toggle" id="creature-workshop-title">Personalized Prompt Creator/);
+  assert.match(source,/<details class="creature-workshop ev-trainer" id="creature-workshop">\s*<summary class="creature-toggle" id="creature-workshop-title">[^\n]*Personalized Prompt Creator[^\n]*Create a prompt to design and illustrate your signature Pokémon using your build\.[^\n]*<\/summary>/);
   assert.match(source,/<\/details>\s*`\);/);
   assert.match(source,/id="copy-creature-prompt"/);
 });

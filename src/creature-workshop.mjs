@@ -67,8 +67,8 @@ export function buildCreaturePrompt(build, preferences = {}) {
 export function renderCreatureWorkshop(build, container, { onCopy = () => {} } = {}) {
   container.insertAdjacentHTML('beforeend', `
     <details class="creature-workshop ev-trainer" id="creature-workshop">
-      <summary class="creature-toggle" id="creature-workshop-title">Personalized Prompt Creator<span class="creature-chevron" aria-hidden="true"></span></summary>
-      <p class="ev-intro">Create a prompt to design and illustrate your signature Pokémon using your build. Add inspirations or leave them blank and let your build do the talking.</p>
+      <summary class="creature-toggle" id="creature-workshop-title"><span class="creature-toggle-copy"><span>Personalized Prompt Creator</span><span class="creature-subtitle">Create a prompt to design and illustrate your signature Pokémon using your build.</span></span><span class="creature-chevron" aria-hidden="true"></span></summary>
+      <p class="ev-intro">Add inspirations or leave them blank and let your build do the talking.</p>
       <details class="creature-guide"><summary>Quick creature design guide</summary>
         <p>Start with your archetype and role: what does this creature do? Pick an animal, object or phenomenon that fits its purpose. Let the typing shape its biology, the stats shape its proportions and the Nature shape its demeanor.</p>
         <p>Choose one memorable feature inspired by an ability or move. Preserve its weaknesses and quirks. A 600 BST creature can look formidable without looking legendary.</p>
