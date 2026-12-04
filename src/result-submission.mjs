@@ -1,5 +1,5 @@
 // Explicit card-only projection. Never spread the build or serialize inputs/share links.
-const STAT_KEYS=['hp','atk','def','spatk','spdef','spd'];
+const STAT_KEYS=['hp','atk','def','spa','spd','spe'];
 const TYPES='Fire Water Electric Grass Ice Fighting Poison Ground Flying Psychic Bug Rock Ghost Dragon Dark Steel Fairy'.split(' ');
 const exact=(o,keys)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k));
 const str=(s,max)=>typeof s==='string'&&s.length>0&&s.length<=max;
