@@ -10,7 +10,7 @@ No? Well, we made the calculator anyway.
 
 **Type Effectively** turns 16Personalities, Enneagram, and Big Five results into a personalized Pokémon-style build: elemental typing, Nature, a **600 base stat total**, battle role, standard and Hidden Ability, a personality-driven held item, and four signature moves. A **36-archetype synthesis** and an eight-part, playful **Trainer Field Report** explain how the final creature behaves, where it excels, and what could go comically wrong. A bonus **Pokémon Relatives** section compares your build against real Pokémon for exact typings, closest six-stat distributions, and matching Abilities.
 
-No sign-in. No backend. No personality data submitted to a server. Just an unreasonable amount of information about your imaginary battle potential. The app downloads a compact Pokédex snapshot locally; artwork is loaded directly from the PokéAPI sprite repository.
+No sign-in. Calculation stays in your browser; nothing is submitted automatically. An optional private result form sends only the exported Personality Card fields and voluntary feedback to a maintainer-only Cloudflare D1 database. See [private feedback](feedback/README.md). Just an unreasonable amount of information about your imaginary battle potential. The app downloads a compact Pokédex snapshot locally; artwork is loaded directly from the PokéAPI sprite repository.
 
 [**Try Type Effectively in your browser**](https://aetherayel.github.io/Type-Effectively/)
 
@@ -42,7 +42,7 @@ These are independent external websites. **No test integration, scraping, affili
 
 The **Randomize ↻** button beside the results heading instantly creates a **synthetic sample build** using the ordinary calculator: five generated bipolar 16Personalities scores, nine Enneagram scores with a valid ordered tritype, and five Big Five scores. The editable input controls update to match the sample, so visitors can inspect exactly how it was produced. Clicking again creates a fresh combination without requiring any manual form entry.
 
-The result clearly reads **RANDOM SAMPLE · SYNTHETIC SCORES**, not a personal assessment. The hero offers instant sample exploration or a personal build. Synthetic provenance persists through edits, copied summaries, PNG exports and share links; choose Reset inputs or Build my Pokémon to start a fresh personal build. Randomizing clears any old share-link hash. All work remains local in the browser.
+The result clearly reads **RANDOM SAMPLE · SYNTHETIC SCORES**, not a personal assessment. The hero offers instant sample exploration or a personal build. Synthetic provenance persists through edits, copied summaries, PNG exports and share links; choose Reset inputs or Build my Pokémon to start a fresh personal build. Randomizing clears any old share-link hash. All sample work remains local in the browser.
 
 **v1.0 note:** Randomized profiles now use the 17-type motivational affinity model. All 17 generated types are reachable across valid tritypes and wings; Normal remains part of official Pokémon mechanics but is not generated as a personality type.
 

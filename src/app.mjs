@@ -10,6 +10,7 @@ import { renderStatRadar } from './radar.mjs?v=semantic-v3-1';
 import { renderAffinityComparison } from './stat-affinity-ui.mjs?v=semantic-v3-1';
 import { renderRelatives } from './relatives-ui.mjs?v=v2-600-bst-1';
 import { getDefensiveMatchups } from './matchups.mjs';
+import { mountResultFeedback } from './feedback-ui.mjs?v=feedback-1';
 import { downloadCardPng, downloadTrainedCardPng } from './export-card.mjs?v=semantic-v3-1';
 import { itemSpriteUrl } from './item-sprites.mjs';
 import { generateRandomBuildInput } from './random-build.mjs';
@@ -601,6 +602,7 @@ function renderCard(build) {
     '</div>'+
     '<footer class="build-version-footer" id="build-version-footer">'+escapeHtml(cardVersionFooter(build))+'</footer>'+
     '</article>';
+  mountResultFeedback(build,$('result-container').querySelector('.result-body'));
   $('result-status').classList.add('ready');
   $('result-status').innerHTML='<span></span> '+(state.isSample?'RANDOM SAMPLE':'BUILD COMPLETE');
   const setStatView=mode=>{

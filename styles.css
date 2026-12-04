@@ -579,3 +579,5 @@ a{color:inherit}
 .creature-preview{margin-bottom:14px}
 .creature-preview label{display:block;margin:10px 0 5px}
 .creature-workshop .primary-button{width:100%;min-height:44px}
+
+.result-feedback{margin-top:20px}.feedback-form{display:grid;gap:12px;padding:12px 0}.feedback-form label{display:grid;gap:6px;font-size:13px;color:#dcece5}.feedback-form select,.feedback-form textarea{width:100%;background:#152429;border:1px solid #4e665d;border-radius:8px;color:#edf9f2;padding:10px;font:inherit}.feedback-form textarea{resize:vertical}.feedback-form .feedback-consent{display:flex;align-items:flex-start;gap:8px}.feedback-consent input{flex-shrink:0}.feedback-preview{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;max-height:260px;overflow:auto;color:#b9cfc5}.feedback-form button:disabled{opacity:.65;cursor:default}

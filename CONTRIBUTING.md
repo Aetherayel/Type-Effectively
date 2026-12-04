@@ -6,6 +6,8 @@ The source is visible so visitors can inspect how the model works. Public visibi
 
 ## Feedback is welcome
 
+For personal builds, use **Submit my result privately** below the result card to share the card fields and optional fit rating or comments directly with the maintainer, without a GitHub account. See [private feedback](feedback/README.md).
+
 Use the [community feedback form](https://github.com/Aetherayel/Type-Effectively/issues/new?template=build-feedback.md) for reproducible bugs, inconsistent outputs, unclear explanations, accessibility problems, and well-supported observations about the model.
 
 A useful model report identifies the version, relevant output, what seems inconsistent, and why. A screenshot or exported card is optional. Do not publish raw personality scores or private share links unless you deliberately intend to disclose them.
